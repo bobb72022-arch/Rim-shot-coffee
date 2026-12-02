@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#292725">
+  <title>Rim Shot Coffee | Employee Portal</title>
+  <link rel="icon" href="./assets/rim-shot-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="login-shell" id="login-view">
+    <section class="login-card">
+      <img class="brand-mark" src="./assets/rim-shot-mark.svg" alt="Rim Shot Coffee">
+      <p class="eyebrow">EMPLOYEE & MANAGEMENT PORTAL</p>
+      <h1>Welcome back.</h1>
+      <p class="muted">Good Coffee. Good People. Good Days.</p>
+      <form id="login-form">
+        <label>Email address<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary full" type="submit">Sign in</button>
+        <p class="form-message" id="login-message" role="status"></p>
+      </form>
+      <p class="tiny muted">Access is for authorized Rim Shot Coffee staff only.</p>
+    </section>
+  </div>
+
+  <div id="app-view" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <img src="./assets/rim-shot-mark.svg" alt="">
+        <div><strong>Rim Shot</strong><span>COFFEE</span></div>
+      </div>
+      <div class="signed-in">
+        <span class="avatar" id="avatar">RS</span>
+        <div><strong id="staff-name">Staff member</strong><small id="staff-role">Employee</small></div>
+      </div>
+      <nav id="navigation">
+        <button class="nav-link active" data-page="register">▦ <span>Register</span></button>
+        <button class="nav-link" data-page="timeclock">◷ <span>Time clock</span></button>
+        <button class="nav-link" data-page="expenses">▤ <span>Expenses & receipts</span></button>
+        <button class="nav-link manager-only hidden" data-page="reports">▥ <span>Sales & reports</span></button>
+        <button class="nav-link manager-only hidden" data-page="staff">♙ <span>Staff management</span></button>
+        <button class="nav-link manager-only hidden" data-page="records">▣ <span>Business records</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="location-note">285 · Cholla Springs Ave<br>West Jordan, San Andreas</div>
+        <button class="nav-link" id="signout">↪ <span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">RIM SHOT COFFEE</p><h1 id="page-title">Register</h1></div>
+        <div class="top-meta"><span class="live-dot"></span><span id="today-label"></span></div>
+      </header>
+
+      <section class="page" id="page-register">
+        <div class="register-layout">
+          <div>
+            <div class="section-heading"><div><h2>Make it a good one.</h2><p class="muted">Choose items to add them to the order.</p></div></div>
+            <div class="category-tabs" id="category-tabs"></div>
+            <div class="product-grid" id="product-grid"></div>
+          </div>
+          <aside class="order-card">
+            <div class="order-head"><div><p class="eyebrow">CURRENT ORDER</p><h2>Order <span id="order-number">#NEW</span></h2></div><button class="text-button" id="clear-cart">Clear</button></div>
+            <div id="cart-items" class="cart-items"><p class="empty-state">Your order is waiting for something lovely.</p></div>
+            <div class="order-total"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+            <label>Payment method<select id="payment-method"><option value="cash">Cash</option><option value="other">Other / RP payment</option></select></label>
+            <button class="primary full" id="complete-sale" disabled>Complete sale</button>
+            <p class="tiny muted">This register records fictional in-server RP transactions only.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page hidden" id="page-timeclock">
+        <div class="narrow">
+          <div class="panel time-panel">
+            <p class="eyebrow">YOUR SHIFT</p><h2 id="clock-status">Not clocked in</h2>
+            <p class="muted" id="clock-detail">Clock in when you're ready to start your shift.</p>
+            <div class="clock-actions"><button class="primary" id="clock-in">Clock in</button><button class="secondary" id="clock-out" disabled>Clock out</button></div>
+          </div>
+          <div class="panel"><div class="section-heading"><h2>Your recent shifts</h2></div><div id="my-shifts" class="table-wrap"></div></div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="page-expenses">
+        <div class="narrow">
+          <div class="panel">
+            <p class="eyebrow">PURCHASES & REIMBURSEMENTS</p><h2>Record an expense</h2>
+            <form id="expense-form" class="form-grid">
+              <label>Description<input id="expense-description" required placeholder="e.g. Milk, cups and lids"></label>
+              <label>Amount ($)<input id="expense-amount" type="number" min="0.01" step="0.01" required></label>
+              <label>Category<select id="expense-category"><option>Supplies</option><option>Ingredients</option><option>Equipment</option><option>Repairs</option><option>Other</option></select></label>
+              <label>Receipt photo or PDF<input id="expense-receipt" type="file" accept="image/*,.pdf"></label>
+              <label class="wide">Notes<textarea id="expense-notes" rows="3" placeholder="Optional details"></textarea></label>
+              <button class="primary" type="submit">Save expense</button><p id="expense-message" class="form-message"></p>
+            </form>
+          </div>
+          <div class="panel"><h2>Recent expenses</h2><div id="my-expenses" class="table-wrap"></div></div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="page-reports">
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="panel"><div class="section-heading"><h2>Recent sales</h2><button class="secondary small" id="refresh-reports">Refresh</button></div><div id="sales-table" class="table-wrap"></div></div>
+        <div class="panel"><h2>Recent expenses</h2><div id="all-expenses" class="table-wrap"></div></div>
+      </section>
+
+      <section class="page hidden" id="page-staff">
+        <div class="panel"><div class="section-heading"><div><h2>Staff directory</h2><p class="muted">Employee accounts are created in Supabase Authentication, then assigned a profile and role.</p></div></div><div id="staff-table" class="table-wrap"></div></div>
+        <div class="panel"><h2>Role guide</h2><p><strong>Employee:</strong> register, clock, record expenses, view own shifts.</p><p><strong>Management:</strong> employee access plus reports, staff directory and business records.</p><p><strong>Owner:</strong> full access, including permissions and financial oversight.</p></div>
+      </section>
+
+      <section class="page hidden" id="page-records">
+        <div class="panel"><p class="eyebrow">MANAGEMENT</p><h2>Business records</h2><p class="muted">Use this area for the shop's operational recordkeeping. The activity log captures sales, shift and expense events.</p><div id="records-table" class="table-wrap"></div></div>
+      </section>
+      <footer>GOOD COFFEE. GOOD PEOPLE. GOOD DAYS. <span>·</span> WEST JORDAN</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
