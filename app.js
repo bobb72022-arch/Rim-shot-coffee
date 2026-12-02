@@ -4,8 +4,8 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   Add your Supabase project URL and ANON/PUBLISHABLE key below.
   The anon key is intended for browser use; never put a service_role key here.
 */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://tsetwidqcndbfhxeivqd.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_J61WXLyUoXyZEIQAXGasRg_Ip9IVoA0";
 const configured = !SUPABASE_URL.startsWith("YOUR_") && !SUPABASE_ANON_KEY.startsWith("YOUR_");
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
